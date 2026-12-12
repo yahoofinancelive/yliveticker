@@ -38,9 +38,6 @@ even when no data has ever arrived. Historical symbols from another configuratio
 or synthetic run are not automatically mixed into the current watchlist. The default range is one hour so delayed quotes—such as
 New Zealand—remain visible.
 
-The older `main` Compose file starts only InfluxDB and Grafana, not a collector;
-`TICKER_SYNTHETIC=1` has no effect there. Use the PR branch to try this quickstart.
-
 The dashboard provides:
 
 - Active feed and stored tick count, queried from InfluxDB.
@@ -161,7 +158,7 @@ series remain in InfluxDB but are not mixed into the new dashboard selection.
 
 ## Upgrade an existing quickstart
 
-Pull the current PR branch, rerun `up --build -d`, then run
+Update your checkout from `main`, rerun `up --build -d`, then run
 `sh docker/wait-for-stack.sh`.
 Provisioning replaces the old Grafana `InfluxDB` datasource with a stable UID,
 replaces the legacy Price/Volume dashboard under the same permanent URL, and
