@@ -14,10 +14,6 @@ completeness, accuracy or continued compatibility promises.**
 
 With [Docker Desktop or Docker Engine and Compose v2](https://docs.docker.com/compose/install/):
 
-**Before [PR #22](https://github.com/yahoofinancelive/yliveticker/pull/22) merges,
-check out `feat/pooling-and-grafana` before running Compose.** The older `main`
-Compose file does not start a collector and ignores `TICKER_SYNTHETIC`.
-
 ```bash
 git clone https://github.com/yahoofinancelive/yliveticker.git
 cd yliveticker
@@ -136,6 +132,9 @@ timestamp in **milliseconds**.
 `dayVolume` is cumulative session volume; prices use each symbol's quote currency.
 Availability and update frequency vary by instrument and market.
 
+See [stream timestamps and reconnects](docs/stream-behavior.md) for quote time,
+receipt time, and what happens when the connection drops.
+
 ### Large watchlists and pooling
 
 The client removes duplicate symbols, preserves their order, and splits the
@@ -245,6 +244,8 @@ or explicitly opt into unbounded retention with `max_points=None`.
 | ClickHouse | `yliveticker[clickhouse]` | `ClickHouseSink` |
 | QuestDB | `yliveticker[questdb]` | `QuestDBSink` |
 | Amazon Timestream | `yliveticker[timestream]` | `TimestreamSink` |
+
+See [sample records by sink](docs/stream-behavior.md#sample-records-by-sink).
 
 Install only the drivers you need, or use `python -m pip install 'yliveticker[all]'`.
 For the bundled InfluxDB/Grafana setup, the Docker collector installs the
